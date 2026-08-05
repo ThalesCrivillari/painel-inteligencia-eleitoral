@@ -49,6 +49,9 @@ Agrupamento estatístico (**k-means**) dos municípios por perfil, combinando de
 
 ![Personas de município](docs/print-personas.png)
 
+### Resumos automáticos por IA
+Cada município conta com um resumo estratégico de 1-2 frases, gerado automaticamente por um modelo de linguagem (LLM) a partir dos dados do próprio painel (votos, aproveitamento, emendas, IDH, escolaridade e persona). Os textos são pré-processados uma única vez por um script à parte e exibidos no popup do mapa, sem custo de execução para a aplicação publicada.
+
 ### Diretórios
 Estrutura partidária por município, com presidentes de diretório e contatos.
 
@@ -64,6 +67,7 @@ Estrutura partidária por município, com presidentes de diretório e contatos.
 | **Manipulação de dados** | dplyr, tidyr |
 | **Tabelas** | DT (DataTables) |
 | **Análise** | k-means (clusterização de perfil) |
+| **IA generativa** | Geração de resumos textuais via API de LLM |
 | **Deploy** | shinyapps.io |
 
 ---
@@ -76,6 +80,7 @@ Estrutura partidária por município, com presidentes de diretório e contatos.
 - **Design responsivo:** layout que se adapta de desktop a celular, com sidebar recolhível, mapas e tabelas redimensionáveis.
 - **Reatividade completa:** filtros, seleção de linha em tabela e troca de métrica atualizam mapa, ranking e indicadores em tempo real.
 - **Análise de dados integrada:** clusterização de municípios por perfil diretamente no fluxo do painel.
+- **Integração com LLM:** geração automática de resumos textuais por município via API, em processamento *batch* (uma vez), mantendo a aplicação publicada rápida e sem chaves expostas.
 
 ---
 
