@@ -1,103 +1,103 @@
-# Painel de Inteligência Eleitoral
+# Electoral Intelligence Dashboard
 
-> Aplicação web interativa para análise geoespacial de dados eleitorais, gestão de campanha e inteligência territorial, construída em **R + Shiny**.
+> Interactive web app for geospatial analysis of election data, campaign management and territorial intelligence, built with **R + Shiny**.
 
-**Acesse a demonstração ao vivo:** [thalescrivillari.shinyapps.io/painel-eleitoral-demo](https://thalescrivillari.shinyapps.io/painel-eleitoral-demo)
+**Live demo:** [thalescrivillari.shinyapps.io/painel-eleitoral-demo](https://thalescrivillari.shinyapps.io/painel-eleitoral-demo)
 
-> **Versão de demonstração.** Todos os dados (votos, nomes, emendas, contatos) são **fictícios e gerados aleatoriamente** para fins de portfólio. A geografia dos municípios de São Paulo é real; os números associados a ela não representam pessoas ou resultados reais.
+> **Demo version.** All data (votes, names, budget amendments, contacts) are **fictional and randomly generated** for portfolio purposes. The geography of the São Paulo municipalities is real; the numbers attached to it do not represent real people or results.
 
-![Mapa e Gestão](docs/print-mapa.png)
-
----
-
-## Sobre o projeto
-
-Este painel foi desenvolvido como ferramenta de **inteligência eleitoral** para uma campanha a Deputado Estadual em São Paulo. Ele transforma dados brutos de votação, gestão política e recursos públicos em um mapa navegável e acionável, ajudando a responder perguntas estratégicas como:
-
-- Onde o candidato converte bem votos e onde há espaço para crescer?
-- Quais municípios têm base aliada (coordenadores, prefeitos, vereadores) e quais estão descobertos?
-- Como as emendas parlamentares se distribuem pelo território?
-- Que perfis de município existem e como agrupá-los para orientar a estratégia?
+![Map and management](docs/print-mapa.png)
 
 ---
 
-## Principais recursos
+## About the project
 
-### Mapa interativo e Gestão
-Mapa coroplético dos **645 municípios de São Paulo**, com métricas alternáveis:
-- Percentual de votos sobre válidos
-- Votos absolutos
-- Status de coordenação política
-- Região do estado
+This dashboard was built as an **electoral intelligence** tool for a campaign for state representative in São Paulo, Brazil. It turns raw voting data, political management records and public spending into a map that can be explored and acted on, helping answer strategic questions such as:
 
-Inclui ranking dinâmico, filtros estratégicos (região, status, dobrada, prefeito aliado), atalhos de destaque no mapa e uma tabela operacional com os contatos de cada município. Cada município é clicável e abre uma caixa com o detalhamento completo.
-
-![Popup interativo do mapa](docs/print-popup.png)
-
-### Emendas parlamentares
-Duas abas de emendas (do candidato estadual e do federal aliado) com **mapas de calor** por município, gráfico de rosca por status (pago, em processamento, aguardando), barras de quantidade e tabela detalhada e filtrável.
-
-![Mapa de calor de emendas](docs/print-emendas.png)
-
-### Capital em detalhe
-Mapa dos **96 distritos oficiais** da cidade de São Paulo, com votação agregada por distrito, ranking de aproveitamento por bairro e zoom interativo ao clicar. Cruzamento de quase 900 bairros nos distritos oficiais.
-
-![Capital SP, distritos](docs/print-capital.png)
-
-### Personas de município (análise de cluster)
-Agrupamento estatístico (**k-means**) dos municípios por perfil, combinando desempenho eleitoral e indicadores socioeconômicos (IDH, escolaridade). Cada município é colorido no mapa pelo seu grupo, e cada persona vem com uma leitura estratégica própria, identificando onde investir.
-
-![Personas de município](docs/print-personas.png)
-
-### Resumos automáticos por IA
-Cada município conta com um resumo estratégico de 1-2 frases, gerado automaticamente por um modelo de linguagem (LLM) a partir dos dados do próprio painel (votos, aproveitamento, emendas, IDH, escolaridade e persona). Os textos são pré-processados uma única vez por um script à parte e exibidos no popup do mapa, sem custo de execução para a aplicação publicada.
-
-### Diretórios
-Estrutura partidária por município, com presidentes de diretório e contatos.
+- Where does the candidate convert votes well, and where is there room to grow?
+- Which municipalities have an allied base (coordinators, mayors, city councillors), and which are uncovered?
+- How are parliamentary budget amendments spread across the state?
+- What municipality profiles exist, and how can they be grouped to guide strategy?
 
 ---
 
-## Tecnologias
+## Main features
 
-| Camada | Ferramentas |
+### Interactive map and management
+Choropleth map of the **645 municipalities of São Paulo state**, with switchable metrics:
+- Share of valid votes
+- Absolute votes
+- Political coordination status
+- Region of the state
+
+It includes a dynamic ranking, strategic filters (region, status, joint candidacy, allied mayor), map highlight shortcuts and an operational table with the contacts for each municipality. Every municipality can be clicked to open a box with its full details.
+
+![Interactive map popup](docs/print-popup.png)
+
+### Parliamentary amendments
+Two amendment tabs (for the state candidate and the allied federal representative) with **heat maps** by municipality, a donut chart by status (paid, in progress, pending), bar charts of counts and a detailed, filterable table.
+
+![Amendments heat map](docs/print-emendas.png)
+
+### The capital in detail
+Map of the **96 official districts** of the city of São Paulo, with votes aggregated by district, a ranking of performance by neighbourhood and interactive zoom on click. Nearly 900 neighbourhoods are matched to the official districts.
+
+![São Paulo city districts](docs/print-capital.png)
+
+### Municipality personas (cluster analysis)
+Statistical grouping (**k-means**) of municipalities by profile, combining electoral performance and socioeconomic indicators (HDI, schooling). Each municipality is colored on the map by its group, and each persona comes with its own strategic reading that points to where to invest.
+
+![Municipality personas](docs/print-personas.png)
+
+### AI-generated summaries
+Each municipality has a one- or two-sentence strategic summary, generated by a large language model (LLM) from the dashboard's own data (votes, conversion, amendments, HDI, schooling and persona). The texts are produced once by a separate script and shown in the map popup, so the published app has no running cost for them.
+
+### Party directories
+Party structure by municipality, with directory presidents and contacts.
+
+---
+
+## Technologies
+
+| Layer | Tools |
 |--------|-------------|
-| **Linguagem** | R |
-| **Framework web** | Shiny, bslib (layout responsivo) |
-| **Mapas** | Leaflet, sf (geoprocessamento) |
-| **Manipulação de dados** | dplyr, tidyr |
-| **Tabelas** | DT (DataTables) |
-| **Análise** | k-means (clusterização de perfil) |
-| **IA generativa** | Geração de resumos textuais via API de LLM |
-| **Deploy** | shinyapps.io |
+| **Language** | R |
+| **Web framework** | Shiny, bslib (responsive layout) |
+| **Maps** | Leaflet, sf (geoprocessing) |
+| **Data wrangling** | dplyr, tidyr |
+| **Tables** | DT (DataTables) |
+| **Analysis** | k-means (profile clustering) |
+| **Generative AI** | Text summaries through an LLM API |
+| **Deployment** | shinyapps.io |
 
 ---
 
-## Destaques técnicos
+## Technical highlights
 
-- **Geoprocessamento real:** leitura e simplificação de malhas geográficas, agregação de bairros em distritos oficiais por casamento de nomes entre camadas.
-- **Atualização automática de dados:** o painel lê dados de gestão a partir de uma fonte externa em cascata (planilha na nuvem, arquivo local, dados embutidos), sem necessidade de reprocessamento.
-- **Visualizações leves:** gráficos de rosca e barras desenhados em SVG puro, garantindo performance e portabilidade sem dependências pesadas.
-- **Design responsivo:** layout que se adapta de desktop a celular, com sidebar recolhível, mapas e tabelas redimensionáveis.
-- **Reatividade completa:** filtros, seleção de linha em tabela e troca de métrica atualizam mapa, ranking e indicadores em tempo real.
-- **Análise de dados integrada:** clusterização de municípios por perfil diretamente no fluxo do painel.
-- **Integração com LLM:** geração automática de resumos textuais por município via API, em processamento *batch* (uma vez), mantendo a aplicação publicada rápida e sem chaves expostas.
-
----
-
-## Como acessar
-
-A forma mais simples é acessar a **demonstração ao vivo** no link no topo deste documento, não é necessário instalar nada.
+- **Real geoprocessing:** reading and simplifying geographic boundaries, and aggregating neighbourhoods into official districts by matching names across layers.
+- **Automatic data updates:** the dashboard reads management data from an external source with fallbacks (cloud spreadsheet, local file, embedded data), with no reprocessing needed.
+- **Lightweight charts:** donut and bar charts drawn in plain SVG, for performance and portability without heavy dependencies.
+- **Responsive design:** the layout adapts from desktop to phone, with a collapsible sidebar and resizable maps and tables.
+- **Full reactivity:** filters, table row selection and metric changes update the map, ranking and indicators in real time.
+- **Built-in data analysis:** municipality clustering runs inside the dashboard's own workflow.
+- **LLM integration:** per-municipality summaries generated through an API in a one-off batch job, which keeps the published app fast and its keys private.
 
 ---
 
-## Autoria
+## How to use
 
-Desenvolvido por **Thales Crivillari** como projeto de consultoria em inteligência eleitoral.
+The simplest way is the **live demo** linked at the top of this page. There is nothing to install.
 
-Este repositório contém apenas a versão de demonstração, com dados fictícios. A versão de produção, com dados reais de campanha, é privada.
+---
+
+## Author
+
+Built by **Thales Crivillari** as an electoral intelligence consulting project.
+
+This repository holds only the demo version, with fictional data. The production version, with real campaign data, is private.
 
 ---
 
 <p align="center">
-  <i>Projeto de portfólio · R + Shiny · Dados fictícios para demonstração</i>
+  <i>Portfolio project · R + Shiny · Fictional demo data</i>
 </p>
